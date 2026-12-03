@@ -1,0 +1,5 @@
+App Android "FISE Conductor" (versión de PRUEBA).
+- Recibe SMS del teléfono y los sube al servidor (chat del panel).
+- Envía los mensajes pedidos desde el panel, SOLO a números de prueba autorizados.
+- No envía a números FISE reales: el protocolo oficial aún no está validado.
+Compilación: la hace GitHub automáticamente (carpeta .github/workflows).
