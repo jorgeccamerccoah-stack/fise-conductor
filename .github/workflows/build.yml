@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -21,3 +23,10 @@ jobs:
         with:
           name: fise-conductor-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publicar el APK para descargarlo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "prueba-${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk \
+            --title "FISE Conductor - prueba ${{ github.run_number }}" \
+            --notes "Version de PRUEBA de la app del conductor. Solo envia a numeros de prueba autorizados."
